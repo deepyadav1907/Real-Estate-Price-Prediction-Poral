@@ -1,0 +1,306 @@
+
+/* ==========================================================
+   GOOGLE FONT
+   ========================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+
+/* ==========================================================
+   MAIN PAGE
+   ========================================================== */
+
+html,
+body,
+[class*="css"] {
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #f5f7fb;
+}
+
+
+/* ==========================================================
+   HIDE STREAMLIT DEFAULT UI
+   ========================================================== */
+
+#MainMenu {
+    visibility: hidden;
+}
+
+footer {
+    visibility: hidden;
+}
+
+header {
+    visibility: hidden;
+}
+
+
+/* ==========================================================
+   MAIN CONTENT AREA - LIGHT
+   ========================================================== */
+
+.stApp {
+    background: #f5f7fb;
+}
+
+.main .block-container {
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+}
+
+
+/* ==========================================================
+   SIDEBAR - DARK
+   ========================================================== */
+
+[data-testid="stSidebar"] {
+    background: #111827;
+    border-right: 1px solid #1f2937;
+}
+
+[data-testid="stSidebar"] > div:first-child {
+    background: #111827;
+}
+
+
+/* Sidebar Text */
+
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] label,
+[data-testid="stSidebar"] span,
+[data-testid="stSidebar"] div {
+    color: #f9fafb;
+}
+
+
+/* Sidebar Heading */
+
+[data-testid="stSidebar"] h1,
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3 {
+    color: #ffffff;
+}
+
+
+/* ==========================================================
+   SIDEBAR RADIO BUTTON
+   ========================================================== */
+
+[data-testid="stSidebar"] [role="radiogroup"] {
+    gap: 6px;
+}
+
+[data-testid="stSidebar"] [role="radio"] {
+    background: transparent;
+    border-radius: 8px;
+    padding: 8px 10px;
+}
+
+[data-testid="stSidebar"] [role="radio"]:hover {
+    background: #1f2937;
+}
+
+[data-testid="stSidebar"] [role="radio"][aria-checked="true"] {
+    background: #1565C0;
+}
+
+
+/* ==========================================================
+   ALL BUTTONS - BLUE
+   ========================================================== */
+
+.stButton > button,
+.stFormSubmitButton > button {
+    background: #1565C0;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+
+/* Button Hover */
+
+.stButton > button:hover,
+.stFormSubmitButton > button:hover {
+    background: #0D47A1;
+    color: white;
+    border: none;
+}
+
+
+/* Button Focus */
+
+.stButton > button:focus,
+.stFormSubmitButton > button:focus {
+    background: #1565C0;
+    color: white;
+    border: none;
+    box-shadow: 0 0 0 2px rgba(21, 101, 192, 0.25);
+}
+
+
+/* ==========================================================
+   SIDEBAR BUTTONS - BLUE
+   ========================================================== */
+
+[data-testid="stSidebar"] .stButton > button {
+    background: #1565C0;
+    color: white;
+    border: none;
+}
+
+[data-testid="stSidebar"] .stButton > button:hover {
+    background: #0D47A1;
+}
+
+
+/* ==========================================================
+   LOGIN / CONTENT CARD
+   ========================================================== */
+
+.card {
+    width: 500px;
+    margin: auto;
+    background: white;
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0px 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+
+/* ==========================================================
+   TITLE
+   ========================================================== */
+
+.title {
+    text-align: center;
+    font-size: 34px;
+    font-weight: 700;
+    color: #1565C0;
+}
+
+
+/* ==========================================================
+   SUBTITLE
+   ========================================================== */
+
+.subtitle {
+    text-align: center;
+    color: #6b7280;
+    margin-bottom: 30px;
+}
+
+
+/* ==========================================================
+   NAVBAR
+   ========================================================== */
+
+.navbar {
+    background: #1565C0;
+    color: white;
+    padding: 18px 40px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.15);
+    margin-bottom: 40px;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.menu {
+    font-size: 17px;
+}
+
+
+/* ==========================================================
+   METRIC CARDS
+   ========================================================== */
+
+[data-testid="stMetric"] {
+    background: white;
+    padding: 18px;
+    border-radius: 12px;
+    box-shadow: 0px 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+
+/* ==========================================================
+   INPUT BOXES
+   ========================================================== */
+
+.stTextInput input,
+.stNumberInput input {
+    border-radius: 8px;
+}
+
+
+/* ==========================================================
+   SELECTBOX
+   ========================================================== */
+
+.stSelectbox > div > div {
+    border-radius: 8px;
+}
+
+
+/* ==========================================================
+   DATAFRAME / TABLE
+   ========================================================== */
+
+[data-testid="stDataFrame"] {
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+
+/* ==========================================================
+   DIVIDER
+   ========================================================== */
+
+hr {
+    border-color: #e5e7eb;
+}
+
+
+/* ==========================================================
+   SUCCESS / WARNING / ERROR BOX
+   ========================================================== */
+
+[data-testid="stAlert"] {
+    border-radius: 10px;
+}
+
+
+/* ==========================================================
+   HEADINGS
+   ========================================================== */
+
+h1,
+h2,
+h3 {
+    font-weight: 600;
+}
+
+
+/* ==========================================================
+   LINKS
+   ========================================================== */
+
+a {
+    color: #1565C0;
+}
+
+a:hover {
+    color: #0D47A1;
+}

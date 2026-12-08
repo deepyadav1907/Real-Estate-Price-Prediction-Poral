@@ -1,0 +1,1463 @@
+# 1. Introduction
+
+Real estate is an important part of the economy, and property prices can vary depending on many factors such as location, area, number of bedrooms, bathrooms, property facilities, and market conditions. Estimating the correct price of a property manually can be difficult because many factors affect the final value.
+
+The **Real Estate Price Prediction System** is developed to provide an estimated property price using Machine Learning. The system takes different property details as input and uses a trained Machine Learning model to predict the approximate price.
+
+The application is developed using **Python and Streamlit**. SQLite is used for storing user and prediction information. The system also provides separate dashboards for users and administrators.
+
+Users can register, log in, enter property details, get a predicted price, and view their previous predictions. Administrators can manage users, view prediction analytics, and check information about the dataset and Machine Learning model.
+
+The project demonstrates the practical use of Machine Learning in a real-world application and combines data preprocessing, model training, database management, and web application development.
+
+---
+
+# 2. Problem Statement
+
+Finding the approximate price of a property can be difficult because property prices depend on several factors.
+
+Traditional methods of estimating property prices may require manual analysis of different property characteristics and market information. This can take time and may not provide a consistent estimate.
+
+Therefore, there is a need for a system that can analyze property-related information and provide an estimated price quickly.
+
+The proposed **Real Estate Price Prediction System** solves this problem by using historical housing data and Machine Learning algorithms to predict the approximate price of a property based on its characteristics.
+
+---
+
+# 3. Objectives of the Project
+
+The main objectives of the project are:
+
+1. To develop a web-based real estate price prediction system.
+
+2. To use Machine Learning algorithms for predicting property prices.
+
+3. To preprocess and clean housing data before model training.
+
+4. To compare different Machine Learning algorithms and select a suitable model.
+
+5. To provide a simple and user-friendly interface for property price prediction.
+
+6. To allow users to register and securely log in to the system.
+
+7. To store user and prediction information using SQLite.
+
+8. To allow users to view their previous predictions.
+
+9. To provide an Admin Dashboard for managing users and analyzing prediction data.
+
+10. To display useful information about the trained model and dataset.
+
+11. To demonstrate the practical application of Machine Learning in the real estate domain.
+
+---
+
+# 4. Expected Outcome
+
+The expected outcome of the project is a functional web application that can:
+
+* Accept property details from the user.
+* Process the entered information.
+* Use the trained Machine Learning model.
+* Generate an estimated property price.
+* Save prediction information.
+* Allow users to view their prediction history.
+* Provide administrators with useful analytics and management features.
+
+The system is intended to provide a quick and convenient way to estimate property prices while demonstrating the practical implementation of Machine Learning.
+
+# 4. Existing System
+
+In the existing system, property prices are generally estimated using manual methods, previous property records, broker experience, or online property information.
+
+These methods can be useful, but they may have some limitations. Manual estimation can take time and the estimated price may differ from one person to another. It can also be difficult to consider multiple property features at the same time.
+
+Some common limitations of the existing approach are:
+
+* Manual price estimation can be time-consuming.
+* Different people may provide different price estimates.
+* A large amount of property information is difficult to analyze manually.
+* It may not consider all property features together.
+* There is limited automation in the prediction process.
+* Maintaining prediction records manually is difficult.
+
+---
+
+# 5. Proposed System
+
+The proposed **Real Estate Price Prediction System** uses Machine Learning to estimate the price of a property based on its available features.
+
+The user enters property information through the web application. The entered information is processed and passed to the trained Machine Learning model. The model then generates an estimated property price.
+
+The system also provides user authentication, prediction history, favorites, and an Admin Dashboard.
+
+The proposed system provides the following features:
+
+* User registration and login.
+* Property price prediction.
+* Prediction history.
+* Favorite predictions.
+* User profile management.
+* Admin user management.
+* Prediction analytics.
+* Model information.
+* Dataset information.
+* SQLite database for storing application data.
+* Simple and user-friendly Streamlit interface.
+
+The system reduces the need for manual calculations and provides a faster way to obtain an estimated property price.
+
+---
+
+# 6. Scope of the Project
+
+The scope of the project is to develop a Machine Learning based application that can be used to estimate property prices from property-related information.
+
+The current system focuses mainly on:
+
+### 6.1 Property Price Prediction
+
+Users can enter property details and receive an estimated price from the trained Machine Learning model.
+
+### 6.2 User Management
+
+The system provides registration, login, profile management, and prediction history for users.
+
+### 6.3 Prediction Management
+
+Users can view their previous predictions and save useful predictions as favorites.
+
+### 6.4 Admin Management
+
+Administrators can manage users and view important information about prediction activity.
+
+### 6.5 Data Analytics
+
+The Admin Dashboard provides charts and statistics related to predicted prices, locations, BHK distribution, and other prediction information.
+
+### 6.6 Model Information
+
+The system provides information about the Machine Learning models used during development and their evaluation results.
+
+### 6.7 Dataset Information
+
+Administrators can view information about the dataset, including its size, columns, training/testing information, and data preview.
+
+---
+
+# 7. Benefits of the Proposed System
+
+The proposed system provides several benefits:
+
+* Faster property price estimation.
+* Easy-to-use interface.
+* Automated prediction process.
+* Machine Learning based analysis.
+* User prediction history.
+* Centralized database.
+* Separate user and admin functionality.
+* Useful prediction analytics.
+* Better understanding of property data.
+
+---
+
+# 8. Scope for Future Expansion
+
+The project can be expanded in the future by adding more cities, larger datasets, real-time property information, advanced Machine Learning models, map-based property analysis, price forecasting, and property recommendation features.
+
+
+# 9. System Requirements
+
+The Real Estate Price Prediction System requires a computer system capable of running Python, Streamlit, Machine Learning libraries, and SQLite.
+
+## 9.1 Hardware Requirements
+
+The basic hardware requirements are:
+
+| Component | Minimum Requirement                       |
+| --------- | ----------------------------------------- |
+| Processor | Intel Core i3 or equivalent               |
+| RAM       | 4 GB or above                             |
+| Storage   | 2 GB or above free space                  |
+| Display   | Standard monitor                          |
+| Keyboard  | Standard keyboard                         |
+| Mouse     | Standard mouse                            |
+| Internet  | Required for initial package installation |
+
+The application can run on a normal personal computer without requiring specialized hardware.
+
+---
+
+## 9.2 Software Requirements
+
+| Software             | Requirement                        |
+| -------------------- | ---------------------------------- |
+| Operating System     | Windows / Linux / macOS            |
+| Programming Language | Python                             |
+| Frontend Framework   | Streamlit                          |
+| Database             | SQLite                             |
+| Machine Learning     | Scikit-learn                       |
+| Data Processing      | Pandas, NumPy                      |
+| Data Visualization   | Plotly                             |
+| Code Editor          | VS Code / PyCharm / any Python IDE |
+| Web Browser          | Chrome / Edge / Firefox            |
+
+---
+
+# 10. Technologies Used
+
+## 10.1 Python
+
+Python is the main programming language used in this project.
+
+It is used for:
+
+* Application development
+* Data preprocessing
+* Machine Learning
+* Database operations
+* User authentication
+* Prediction processing
+
+Python was selected because it provides many useful libraries for data science and web application development.
+
+---
+
+## 10.2 Streamlit
+
+Streamlit is used to create the web interface of the application.
+
+It allows Python code to be converted into an interactive web application without requiring a separate frontend framework.
+
+In this project, Streamlit is used for:
+
+* Login and registration pages
+* User Dashboard
+* Admin Dashboard
+* Prediction forms
+* Buttons and navigation
+* Tables
+* Charts
+* Application layout
+
+---
+
+## 10.3 Scikit-learn
+
+Scikit-learn is the main Machine Learning library used in the project.
+
+It is used for:
+
+* Data preprocessing
+* Training Machine Learning models
+* Model evaluation
+* Train-test splitting
+* Cross validation
+* Saving and loading trained models
+
+The project uses Random Forest, Extra Trees, and Gradient Boosting algorithms.
+
+---
+
+## 10.4 Pandas
+
+Pandas is used for handling and processing the dataset.
+
+It helps in:
+
+* Reading CSV files
+* Cleaning data
+* Selecting columns
+* Creating features
+* Analyzing data
+* Preparing data for Machine Learning
+
+---
+
+## 10.5 NumPy
+
+NumPy is used for numerical operations and handling numerical data during preprocessing and Machine Learning operations.
+
+---
+
+## 10.6 SQLite
+
+SQLite is used as the database system.
+
+It stores application information such as:
+
+* User details
+* User roles
+* Prediction records
+* Favorite information
+
+SQLite is lightweight and does not require a separate database server.
+
+---
+
+## 10.7 Plotly
+
+Plotly is used to create interactive charts in the Admin Dashboard.
+
+It is used for displaying information such as:
+
+* Price distribution
+* Location analysis
+* BHK analysis
+* Prediction analytics
+
+---
+
+## 10.8 CSS
+
+CSS is used to improve the visual appearance of the Streamlit application.
+
+It is used for:
+
+* Colors
+* Buttons
+* Sidebar styling
+* Spacing
+* Cards
+* Layout improvements
+* Overall professional appearance
+
+---
+
+# 11. Development Environment
+
+The project was developed and tested on a Windows computer using Python and Streamlit.
+
+The application can be started using:
+
+```bash
+streamlit run app.py
+```
+
+After starting the application, it can be accessed through a web browser.
+
+# 12. System Architecture
+
+The Real Estate Price Prediction System follows a simple application architecture where the user interacts with the Streamlit interface, while the backend handles authentication, database operations, data processing, and Machine Learning prediction.
+
+The major components of the system are:
+
+```text
+                  ┌──────────────────────┐
+                  │        User          │
+                  └──────────┬───────────┘
+                             │
+                             ▼
+                  ┌──────────────────────┐
+                  │   Streamlit Web UI   │
+                  └──────────┬───────────┘
+                             │
+              ┌──────────────┴──────────────┐
+              │                             │
+              ▼                             ▼
+     ┌─────────────────┐           ┌─────────────────┐
+     │ Authentication   │           │   Dashboard     │
+     └────────┬────────┘           └────────┬────────┘
+              │                             │
+              ▼                             ▼
+     ┌─────────────────┐           ┌─────────────────┐
+     │ SQLite Database │           │ Prediction Logic│
+     └─────────────────┘           └────────┬────────┘
+                                             │
+                                             ▼
+                                   ┌──────────────────┐
+                                   │ Machine Learning │
+                                   │      Model       │
+                                   └────────┬─────────┘
+                                            │
+                                            ▼
+                                   ┌──────────────────┐
+                                   │ Predicted Price  │
+                                   └──────────────────┘
+```
+
+The Admin Dashboard uses the same application and database to display user information, prediction analytics, model information, and dataset information.
+
+---
+
+# 13. System Workflow
+
+The complete workflow of the system is as follows:
+
+### Step 1: Start Application
+
+The user starts the Streamlit application.
+
+### Step 2: Authentication
+
+The user can either register a new account or log in using an existing account.
+
+### Step 3: Role Verification
+
+After login, the system checks the user's role.
+
+There are mainly two roles:
+
+* User
+* Admin
+
+### Step 4: Dashboard
+
+Based on the role, the appropriate dashboard is displayed.
+
+### Step 5: Enter Property Details
+
+A normal user enters the required property information such as area, BHK, bathrooms, location, and other available features.
+
+### Step 6: Data Processing
+
+The entered information is processed into the format required by the trained Machine Learning model.
+
+### Step 7: Price Prediction
+
+The processed information is passed to the trained model.
+
+### Step 8: Display Result
+
+The model generates an estimated property price and displays it to the user.
+
+### Step 9: Store Prediction
+
+The prediction can be stored in the SQLite database so that the user can view it later.
+
+### Step 10: Admin Analytics
+
+The administrator can view prediction records and generate useful analytics from the stored information.
+
+---
+
+# 14. Data Flow Diagram (DFD)
+
+## 14.1 Level 0 DFD
+
+The Level 0 Data Flow Diagram represents the overall system as a single process.
+
+```text
+             Property Details
+                    │
+                    ▼
+             ┌─────────────┐
+             │             │
+User ───────►│   Real      │──────► Predicted Price
+             │   Estate    │
+             │ Prediction  │
+             │   System    │
+             └──────┬──────┘
+                    │
+                    ▼
+               SQLite DB
+                    │
+                    ▼
+             Prediction Data
+
+Admin ─────────────► System
+                       │
+                       ▼
+                 Analytics /
+              User Management
+```
+
+---
+
+# 14.2 Level 1 DFD
+
+The Level 1 DFD divides the system into major processes.
+
+```text
+User
+ │
+ ▼
+┌─────────────────────┐
+│ 1. Authentication   │
+└──────────┬──────────┘
+           │
+           ▼
+┌─────────────────────┐
+│ 2. User Dashboard   │
+└──────────┬──────────┘
+           │
+           ▼
+┌─────────────────────┐
+│ 3. Property Input   │
+└──────────┬──────────┘
+           │
+           ▼
+┌─────────────────────┐
+│ 4. Data Processing  │
+└──────────┬──────────┘
+           │
+           ▼
+┌─────────────────────┐
+│ 5. ML Prediction    │
+└──────────┬──────────┘
+           │
+           ▼
+     Predicted Price
+           │
+           ▼
+┌─────────────────────┐
+│ 6. Save Prediction  │
+└──────────┬──────────┘
+           │
+           ▼
+      SQLite Database
+
+
+Admin
+  │
+  ▼
+┌─────────────────────┐
+│ Admin Dashboard     │
+├─────────────────────┤
+│ User Management     │
+│ Prediction Analytics│
+│ Model Information   │
+│ Dataset Information │
+└─────────────────────┘
+```
+
+---
+
+# 15. Entity Relationship Diagram (ER Diagram)
+
+The database mainly contains information related to users and their predictions.
+
+A simplified relationship can be represented as:
+
+```text
+┌─────────────────────────┐
+│          USERS          │
+├─────────────────────────┤
+│ id          (PK)        │
+│ username                 │
+│ email                    │
+│ password                 │
+│ role                     │
+└────────────┬────────────┘
+             │
+             │ 1
+             │
+             │
+             │ Many
+             ▼
+┌─────────────────────────┐
+│       PREDICTIONS       │
+├─────────────────────────┤
+│ id          (PK)        │
+│ user_id     (FK)        │
+│ area                     │
+│ bedrooms                │
+│ bathrooms               │
+│ location                │
+│ predicted_price         │
+└─────────────────────────┘
+```
+
+---
+
+# 16. Database Relationship
+
+The relationship between the main entities is:
+
+**One User → Many Predictions**
+
+This means one registered user can make multiple property price predictions.
+
+The `user_id` in the prediction record connects the prediction with the user who made it.
+
+This relationship allows the application to display a user's previous prediction history.
+
+---
+
+# 17. Admin Data Flow
+
+The administrator accesses information stored in the database.
+
+```text
+                 Admin
+                   │
+                   ▼
+          ┌─────────────────┐
+          │ Admin Dashboard │
+          └────────┬────────┘
+                   │
+        ┌──────────┼───────────┐
+        │          │           │
+        ▼          ▼           ▼
+      Users    Predictions   Model/Data
+        │          │           │
+        └──────────┴───────────┘
+                   │
+                   ▼
+              Information
+               / Charts
+```
+
+The Admin Dashboard does not train the model during normal use. It mainly displays information about the existing model, dataset, users, and prediction records.
+
+---
+
+# 18. Security and Access Control
+
+The system uses authentication and role-based access.
+
+A normal user can access user-related features, while an administrator can access administrative features.
+
+The role stored with the user account helps determine which dashboard should be displayed after login.
+
+Passwords are protected using hashing instead of storing them directly as plain text.
+
+# 19. Machine Learning Methodology
+
+Machine Learning is the main technology used in this project for predicting real estate prices.
+
+The system uses historical housing data to learn the relationship between property features and property prices. After training, the selected model can use new property information to generate an estimated price.
+
+The complete Machine Learning process consists of the following stages:
+
+```text id="mlflow1"
+Dataset
+   ↓
+Data Cleaning
+   ↓
+Outlier Removal
+   ↓
+Feature Engineering
+   ↓
+Data Preprocessing
+   ↓
+Train-Test Split
+   ↓
+Model Training
+   ↓
+Model Evaluation
+   ↓
+Model Selection
+   ↓
+Save Trained Model
+   ↓
+Price Prediction
+```
+
+---
+
+# 20. Dataset Preparation
+
+The housing dataset contains property-related information that can be used to predict property prices.
+
+Before training the model, the dataset is checked and prepared.
+
+The major preparation steps are:
+
+* Loading the dataset.
+* Checking the available columns.
+* Cleaning incorrect or unnecessary data.
+* Removing unwanted columns.
+* Handling required data conversions.
+* Removing extreme outliers.
+* Creating additional useful features.
+* Preparing the final training data.
+
+The final featured dataset contains **9,492 records and 28 columns** before the final training-column removal process.
+
+---
+
+# 21. Data Cleaning
+
+Data cleaning is performed to improve the quality of the dataset before Machine Learning.
+
+The cleaning process includes checking the dataset and removing records that may negatively affect model training.
+
+Unwanted or unnecessary information is removed where required.
+
+Outliers are also handled because extremely unusual property values can affect the model's learning process.
+
+After outlier removal, the cleaned dataset is used for feature engineering and model training.
+
+---
+
+# 22. Outlier Removal
+
+An outlier is a data value that is significantly different from the normal values in a dataset.
+
+For example, if most properties have prices within a certain range but a few records have extremely unusual values, these records may affect the Machine Learning model.
+
+Therefore, outlier removal is performed to reduce the effect of abnormal data.
+
+The cleaned dataset contains **9,492 records** after the outlier-removal stage.
+
+---
+
+# 23. Feature Engineering
+
+Feature engineering means creating useful new features from existing data.
+
+The project creates additional features to provide the model with more useful information.
+
+Important engineered features include:
+
+### House_Age
+
+This represents the approximate age of the property.
+
+### Renovated
+
+This represents whether the property has renovation-related information.
+
+### Total_House_Area
+
+This represents a combined area-related measurement used by the model.
+
+### Bathroom_Bedroom_Ratio
+
+This represents the relationship between the number of bathrooms and bedrooms.
+
+### Luxury_House
+
+This represents a derived property characteristic based on available property features.
+
+Feature engineering helps convert raw property information into features that can be more useful for prediction.
+
+---
+
+# 24. Feature Selection
+
+After preprocessing and feature engineering, unnecessary columns are removed before model training.
+
+The final training process uses **25 features**.
+
+The training data is divided into:
+
+* **Training Samples:** 7,593
+* **Testing Samples:** 1,899
+
+The training data is used to teach the model, while the testing data is used to evaluate how well the model performs on unseen data.
+
+---
+
+# 25. Train-Test Split
+
+The dataset is divided into two main parts:
+
+### Training Dataset
+
+The training dataset is used to train the Machine Learning model.
+
+In this project:
+
+**7,593 samples** are used for training.
+
+### Testing Dataset
+
+The testing dataset is not used for learning. It is used to check the performance of the trained model.
+
+In this project:
+
+**1,899 samples** are used for testing.
+
+This separation helps provide a more realistic evaluation of the model.
+
+---
+
+# 26. Machine Learning Algorithms
+
+Three Machine Learning algorithms were trained and compared.
+
+## 26.1 Random Forest
+
+Random Forest is an ensemble learning algorithm based on multiple decision trees.
+
+Instead of depending on a single decision tree, Random Forest combines the results of many trees to make the final prediction.
+
+Advantages:
+
+* Handles complex data.
+* Works well with many features.
+* Reduces overfitting compared with a single decision tree.
+* Suitable for regression problems.
+
+---
+
+## 26.2 Extra Trees
+
+Extra Trees, or Extremely Randomized Trees, is another ensemble algorithm based on decision trees.
+
+It introduces additional randomness while building the trees.
+
+Advantages:
+
+* Can handle large numbers of features.
+* Works well for regression.
+* Provides strong prediction performance.
+* Can reduce variance through multiple randomized trees.
+
+---
+
+## 26.3 Gradient Boosting
+
+Gradient Boosting builds models sequentially.
+
+Each new model attempts to reduce the errors made by the previous models.
+
+Advantages:
+
+* Can capture complex relationships.
+* Useful for regression.
+* Often performs well on structured/tabular datasets.
+
+---
+
+# 27. Model Comparison
+
+The three algorithms were evaluated using the testing data.
+
+| Model             | R² Score |        MAE |       RMSE |
+| ----------------- | -------: | ---------: | ---------: |
+| Random Forest     |   0.8684 | ₹44,591.85 | ₹66,179.76 |
+| Extra Trees       |   0.8678 | ₹44,432.51 | ₹66,339.11 |
+| Gradient Boosting |   0.8517 | ₹48,191.08 | ₹70,270.30 |
+
+Random Forest achieved the highest R² score among the tested models and was selected as the final model for the prediction system.
+
+Extra Trees produced a slightly lower MAE, but Random Forest provided the best overall evaluation balance in the final comparison.
+
+---
+
+# 28. Model Evaluation
+
+The models were evaluated using different performance metrics.
+
+## R² Score
+
+R² Score measures how well the model explains the variation in the target variable.
+
+The Random Forest model achieved:
+
+**R² Score = 0.8684**
+
+This indicates that the model is able to explain a substantial portion of the variation in the test data.
+
+---
+
+## Mean Absolute Error
+
+MAE represents the average absolute difference between actual and predicted values.
+
+For Random Forest:
+
+**MAE = ₹44,591.85**
+
+Lower MAE indicates smaller average prediction errors.
+
+---
+
+## Root Mean Squared Error
+
+RMSE measures the square root of the average squared prediction error.
+
+For Random Forest:
+
+**RMSE = ₹66,179.76**
+
+RMSE gives greater importance to larger errors.
+
+---
+
+# 29. Cross Validation
+
+Cross Validation is used to evaluate model consistency across different portions of the available data.
+
+Instead of relying on only one train-test split, the data can be divided into multiple parts and the model can be evaluated across those parts.
+
+This helps determine whether the model performs consistently and reduces dependence on a single split.
+
+---
+
+# 30. Final Model Selection
+
+After comparing the trained models, **Random Forest** was selected as the final model.
+
+The main reason for selecting Random Forest was its overall performance:
+
+* Highest R² Score among the tested models.
+* Good MAE.
+* Good RMSE.
+* Suitable performance for the available housing dataset.
+* Works well with structured property data.
+
+The trained model is saved and later loaded by the prediction module of the application.
+
+---
+
+# 31. Prediction Process
+
+When a user requests a prediction, the following process takes place:
+
+```text id="pworkflow"
+User enters property details
+          ↓
+Input validation
+          ↓
+Data preprocessing
+          ↓
+Feature preparation
+          ↓
+Trained Random Forest model
+          ↓
+Price prediction
+          ↓
+Predicted price displayed
+          ↓
+Prediction saved in database
+```
+
+The user does not need to manually perform any Machine Learning calculations. The application handles the complete prediction process.
+
+---
+
+# 32. Model Files
+
+The trained Machine Learning model is stored in the project so that it does not need to be trained every time the application starts.
+
+Important model-related files include:
+
+* `housing_model.pkl`
+* `scaler.pkl`
+* `train_model.py`
+* `predict.py`
+* `preprocessing.py`
+
+`train_model.py` is responsible for model training.
+
+`predict.py` is responsible for loading the trained model and generating predictions.
+
+`preprocessing.py` contains preprocessing-related functionality.
+
+---
+
+# 33. Machine Learning Conclusion
+
+The Machine Learning component converts historical property data into a predictive model.
+
+After preprocessing the dataset, creating useful features, training multiple algorithms, and comparing their performance, Random Forest was selected for the final application.
+
+The trained model is then integrated with the Streamlit application so that users can obtain property price estimates through the web interface.
+
+# 34. Project Modules
+
+The Real Estate Price Prediction System is divided into different modules. Each module performs a specific function and together they form the complete application.
+
+---
+
+## 34.1 Home Module
+
+The Home module is the starting point of the application.
+
+It provides basic information about the project and allows users to access the available options such as login and registration.
+
+### Main Functions
+
+* Display project information.
+* Provide navigation.
+* Allow users to access Login.
+* Allow new users to access Registration.
+
+---
+
+# 34.2 Registration Module
+
+The Registration module allows new users to create an account.
+
+The user provides the required information and the system stores the account information in the database.
+
+### Main Functions
+
+* New user registration.
+* Input validation.
+* Password hashing.
+* Store user information.
+* Prevent invalid or incomplete registration.
+
+---
+
+# 34.3 Login Module
+
+The Login module verifies the user's credentials.
+
+The system checks the entered username/email and password against the stored information.
+
+After successful authentication, the system checks the user's role.
+
+### Main Functions
+
+* User authentication.
+* Admin authentication.
+* Password verification.
+* Session management.
+* Role-based dashboard access.
+
+---
+
+# 34.4 User Dashboard
+
+The User Dashboard provides the main functionality for normal users.
+
+### Main Features
+
+* Predict Property Price
+* My Predictions
+* Favorites
+* Profile
+* Logout
+
+The dashboard allows users to perform predictions and manage their prediction information.
+
+---
+
+# 34.5 Price Prediction Module
+
+This is the main Machine Learning module of the application.
+
+The user enters property-related information.
+
+The application then:
+
+1. Collects the input.
+2. Validates the input.
+3. Preprocesses the information.
+4. Sends the processed data to the trained model.
+5. Generates the estimated price.
+6. Displays the result.
+7. Saves the prediction information.
+
+---
+
+# 34.6 Prediction History Module
+
+This module allows users to view their previous predictions.
+
+The prediction information is retrieved from the SQLite database.
+
+Users can see important details related to their previous predictions.
+
+This makes it easier for users to compare or review their earlier predictions.
+
+---
+
+# 34.7 Favorites Module
+
+The Favorites feature allows users to save predictions that they want to keep for future reference.
+
+This provides a convenient way to separate useful predictions from the complete prediction history.
+
+---
+
+# 34.8 Profile Module
+
+The Profile module displays the user's account-related information.
+
+It allows the user to view their profile details and account information.
+
+---
+
+# 34.9 Admin Dashboard
+
+The Admin Dashboard provides administrative control over the application.
+
+The main sections are:
+
+* Dashboard
+* User Management
+* Prediction Analytics
+* Model Information
+* Dataset Information
+
+---
+
+# 34.10 User Management Module
+
+The User Management module allows the administrator to manage registered users.
+
+### Main Functions
+
+* Search users.
+* View user information.
+* Delete users.
+* Add administrator accounts.
+
+This module helps maintain user accounts and access control.
+
+---
+
+# 34.11 Prediction Analytics Module
+
+The Prediction Analytics module provides graphical information about stored predictions.
+
+The administrator can view:
+
+* Price distribution.
+* Location-wise prediction information.
+* BHK distribution.
+* Prediction trends.
+* Other available prediction statistics.
+
+Charts make the stored prediction data easier to understand.
+
+---
+
+# 34.12 Model Information Module
+
+This module displays information about the Machine Learning model.
+
+It can include:
+
+* Selected model.
+* Models compared during training.
+* R² Score.
+* MAE.
+* RMSE.
+* Cross Validation information.
+
+This allows the administrator to understand the performance of the prediction system.
+
+---
+
+# 34.13 Dataset Information Module
+
+This module provides information about the dataset used for Machine Learning.
+
+It can display:
+
+* Dataset name.
+* Number of records.
+* Number of columns.
+* Target variable.
+* Training samples.
+* Testing samples.
+* Dataset preview.
+
+---
+
+# 34.14 Database Module
+
+The database module manages communication between the application and SQLite database.
+
+It is responsible for storing and retrieving application information.
+
+Important information includes:
+
+* User records.
+* User roles.
+* Prediction records.
+* Favorite-related information.
+
+---
+
+# 34.15 Authentication and Security Module
+
+This module handles authentication-related functionality.
+
+It provides:
+
+* Password hashing.
+* Login verification.
+* Session management.
+* Role-based access.
+
+This prevents normal users from accessing administrator-only sections.
+
+---
+
+# 35. Software Testing
+
+Testing was performed after completing the major development work.
+
+The purpose of testing was to check whether each major feature works correctly and whether the application handles invalid input and common errors properly.
+
+---
+
+# 36. Testing Objectives
+
+The main objectives of testing were:
+
+* To verify that all major features work correctly.
+* To check user registration and login.
+* To verify property price prediction.
+* To verify database operations.
+* To check Admin Dashboard functionality.
+* To verify charts and analytics.
+* To check navigation between different pages.
+* To identify and fix application errors.
+* To confirm that the final application is stable.
+
+---
+
+# 37. Functional Testing
+
+Functional testing checks whether each feature performs its intended function.
+
+| Test Case           | Input / Action            | Expected Result               | Status |
+| ------------------- | ------------------------- | ----------------------------- | ------ |
+| User Registration   | Valid user details        | Account created               | Pass   |
+| User Login          | Correct credentials       | User dashboard opens          | Pass   |
+| Invalid Login       | Incorrect credentials     | Error message displayed       | Pass   |
+| Property Prediction | Valid property details    | Price predicted               | Pass   |
+| Prediction Save     | Successful prediction     | Record saved                  | Pass   |
+| Prediction History  | Open My Predictions       | Previous records displayed    | Pass   |
+| Favorites           | Save prediction           | Prediction added to favorites | Pass   |
+| Profile             | Open profile              | User information displayed    | Pass   |
+| Admin Login         | Admin credentials         | Admin dashboard opens         | Pass   |
+| User Management     | Search user               | User information displayed    | Pass   |
+| Delete User         | Select user and delete    | User removed                  | Pass   |
+| Add Admin           | Valid admin details       | Admin account created         | Pass   |
+| Analytics           | Open Prediction Analytics | Charts/statistics displayed   | Pass   |
+| Model Information   | Open Model Information    | Model details displayed       | Pass   |
+| Dataset Information | Open Dataset Information  | Dataset details displayed     | Pass   |
+| Logout              | Click Logout              | User session ends             | Pass   |
+
+---
+
+# 38. Validation Testing
+
+Input validation was checked to make sure that the application handles incorrect or incomplete information appropriately.
+
+Examples include:
+
+* Empty required fields.
+* Invalid login credentials.
+* Invalid property input.
+* Missing required values.
+* Invalid user information.
+
+The system displays appropriate messages instead of continuing with invalid information.
+
+---
+
+# 39. Database Testing
+
+Database operations were tested to verify that:
+
+* User records are created correctly.
+* Login information can be retrieved.
+* Prediction records are saved.
+* Prediction history can be retrieved.
+* User-related records are handled correctly.
+* Admin operations work correctly.
+
+---
+
+# 40. Machine Learning Testing
+
+The Machine Learning component was tested by evaluating the trained models using test data.
+
+The models were compared using:
+
+* R² Score
+* MAE
+* RMSE
+
+The final selected model was Random Forest based on the overall evaluation results.
+
+---
+
+# 41. UI Testing
+
+The Streamlit interface was tested to verify:
+
+* Sidebar navigation.
+* Buttons.
+* Forms.
+* Dashboard sections.
+* Charts.
+* Tables.
+* Login and registration pages.
+* User Dashboard.
+* Admin Dashboard.
+* CSS styling.
+
+The final interface was checked after completing the required UI cleanup.
+
+---
+
+# 42. Testing Result
+
+After completing functional, database, Machine Learning, validation, and UI testing, the major project features were verified successfully.
+
+The identified development issues were fixed during the development process, and the final application was cleaned up before documentation.
+
+# 43. Advantages of the System
+
+The Real Estate Price Prediction System provides several advantages:
+
+1. **Fast Price Estimation**
+   The system can provide an estimated property price quickly after entering the required property details.
+
+2. **Machine Learning Based Prediction**
+   The system uses a trained Machine Learning model instead of relying only on manual estimation.
+
+3. **Easy to Use**
+   The Streamlit interface provides a simple and user-friendly way to interact with the application.
+
+4. **Prediction History**
+   Users can view their previous property predictions.
+
+5. **Favorites**
+   Users can save useful predictions for future reference.
+
+6. **User and Admin Roles**
+   Separate access is provided for normal users and administrators.
+
+7. **Admin Analytics**
+   Administrators can view charts and statistics related to prediction data.
+
+8. **Database Storage**
+   User and prediction information can be stored and retrieved using SQLite.
+
+9. **Model Information**
+   Administrators can view information about the Machine Learning models and their performance.
+
+10. **Dataset Information**
+    The Admin Dashboard provides information about the dataset used for prediction.
+
+---
+
+# 44. Limitations of the System
+
+Although the system provides useful price estimation, it has some limitations.
+
+1. The predicted price is an **estimated value**, not an official property valuation.
+
+2. Prediction accuracy depends on the quality and size of the available dataset.
+
+3. Real estate prices can change because of market conditions.
+
+4. Factors that are not present in the dataset may affect the actual property price.
+
+5. The system does not guarantee the exact market price of a property.
+
+6. The current model is trained using the available historical dataset and may not automatically reflect every real-time market change.
+
+7. The system's performance may vary for locations or property types that are not well represented in the training data.
+
+---
+
+# 45. Future Scope
+
+The project can be further improved in several ways.
+
+## 45.1 Real-Time Property Data
+
+The system can be connected to updated property data so that predictions can better reflect current market conditions.
+
+## 45.2 More Cities and Locations
+
+More locations and larger datasets can be added to improve the coverage of the system.
+
+## 45.3 Advanced Machine Learning Models
+
+Future versions can experiment with additional algorithms and model optimization techniques.
+
+## 45.4 Property Recommendation
+
+The system can recommend suitable properties based on the user's budget and requirements.
+
+## 45.5 Map Integration
+
+Maps can be added to display property locations and nearby facilities.
+
+## 45.6 Price Trend Analysis
+
+The system can be extended to analyze historical price trends and provide future price estimates.
+
+## 45.7 Property Comparison
+
+Users can compare multiple properties based on price, area, BHK, location, and other features.
+
+## 45.8 Mobile Application
+
+The system can be converted into or connected with a mobile application for easier access.
+
+## 45.9 Cloud Deployment
+
+The application and database can be deployed on a cloud platform so that users can access the system online.
+
+---
+
+# 46. Project Conclusion
+
+The **Real Estate Price Prediction System** successfully demonstrates the practical application of Machine Learning in the real estate domain.
+
+The system takes property-related information as input and uses a trained Machine Learning model to generate an estimated property price.
+
+During the development of the project, different stages such as data cleaning, outlier removal, feature engineering, preprocessing, model training, model comparison, database integration, and web application development were implemented.
+
+Three Machine Learning algorithms — Random Forest, Extra Trees, and Gradient Boosting — were trained and compared. Based on the final evaluation results, Random Forest was selected as the final prediction model.
+
+The project also provides user authentication, prediction history, favorites, profile management, and a separate Admin Dashboard with user management, prediction analytics, model information, and dataset information.
+
+Overall, the project provides a practical example of how **Python, Machine Learning, Streamlit, SQLite, Pandas, Scikit-learn, and Plotly** can be combined to create a complete real-world application.
+
+The project also helped in understanding the complete Machine Learning workflow, from preparing the dataset to integrating the trained model into a working web application.
+
+---
+
+# 47. References
+
+The following resources were used for learning and development of the project:
+
+1. Python Documentation
+   https://docs.python.org/
+
+2. Streamlit Documentation
+   https://docs.streamlit.io/
+
+3. Scikit-learn Documentation
+   https://scikit-learn.org/
+
+4. Pandas Documentation
+   https://pandas.pydata.org/docs/
+
+5. NumPy Documentation
+   https://numpy.org/doc/
+
+6. SQLite Documentation
+   https://www.sqlite.org/docs.html
+
+7. Plotly Documentation
+   https://plotly.com/python/
+
+8. General Machine Learning and Data Science learning resources.
+
+---
+
+# 48. Project Summary
+
+| Category               | Details                                       |
+| ---------------------- | --------------------------------------------- |
+| Project Name           | Real Estate Price Prediction System           |
+| Project Type           | TYBCA Academic Project                        |
+| Programming Language   | Python                                        |
+| Web Framework          | Streamlit                                     |
+| Database               | SQLite                                        |
+| ML Library             | Scikit-learn                                  |
+| Data Processing        | Pandas, NumPy                                 |
+| Visualization          | Plotly                                        |
+| ML Algorithms          | Random Forest, Extra Trees, Gradient Boosting |
+| Final Selected Model   | Random Forest                                 |
+| Final R² Score         | 0.8684                                        |
+| Training Samples       | 7,593                                         |
+| Testing Samples        | 1,899                                         |
+| Final Featured Dataset | 9,492 records, 28 columns                     |
+
+---
+
+# 49. Final Project Statement
+
+The project provides a complete Machine Learning based solution for estimating real estate prices. It combines data processing, Machine Learning, database management, authentication, analytics, and web application development into a single system.
+
+The system is developed primarily for educational purposes and demonstrates the practical implementation of Machine Learning concepts in a real-world problem.
